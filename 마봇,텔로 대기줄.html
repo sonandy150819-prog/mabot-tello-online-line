@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BEXCO 마봇(Mabot) 실시간 QR 대기줄</title>
+  <title>텔로,마봇(robot,drone) 실시간 QR 대기줄
+  made by 연우ㄷ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; }
@@ -66,7 +67,7 @@
 <body>
   <div class="topbar">
     <div>
-      <strong>마봇 부스 실시간 대기줄</strong>
+      <strong>화정초 부스 실시간 대기줄</strong>
       <span id="dbStatus" class="status-badge">Firebase 연결 중...</span>
     </div>
     <div>
@@ -240,7 +241,7 @@
       const maxNum = state.lastIssued || 0;
       const nextNum = (state.currentCalling || 0) + 1;
       if (nextNum > maxNum) {
-        alert("더 이상 호출할 대기 팀이 없습니다.");
+        alert("더 이상 호출할 대기 팀이 없다 ㅋ");
         return;
       }
       db.ref("mabotQueue/currentCalling").set(nextNum);
@@ -248,7 +249,7 @@
     }
 
     function resetQueue() {
-      if (!confirm("대기번호와 대기열을 처음부터 초기화할까요?")) return;
+      if (!confirm("대기번호와 대기열을 처음부터 초기화해? 진짜? 잘선택해 인마")) return;
       queueRef.set({ lastIssued: 0, currentCalling: 0, tickets: {} });
       localStorage.removeItem("mabot_my_number");
       myNumber = 0;
@@ -296,7 +297,7 @@
         } else if (calling > myNumber) {
           document.getElementById("aheadText").textContent = "이미 호출이 지나간 번호입니다.";
         } else {
-          document.getElementById("aheadText").textContent = ahead === 0 ? "바로 다음 내 차례입니다!" : "내 앞에 " + ahead + "팀 대기 중";
+          document.getElementById("aheadText").textContent = ahead === 0 ? "바로 다음 내 차례입니다! 미리 준비해주세요!" : "내 앞에 " + ahead + "팀 대기 중";
         }
       } else {
         document.getElementById("myTicketBox").style.display = "none";
@@ -304,7 +305,7 @@
     }
 
     queueRef.on("value", function (snap) {
-      document.getElementById("dbStatus").textContent = "Firebase 실시간 연결됨";
+      document.getElementById("dbStatus").textContent = "라즈베리 파이 서버 실시간 연결됨";
       latestState = snap.val() || { lastIssued: 0, currentCalling: 0, tickets: {} };
       renderUI();
     }, function () {
