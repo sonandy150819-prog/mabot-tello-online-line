@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>화정초 마봇·텔로 QR 대기줄 made bt 연우</title>
+  <title>화정초 마봇·텔로 QR 대기줄 MADE BY 연우</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; }
     body { margin: 0; background: #eef2f7; color: #0f172a; }
@@ -115,7 +115,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-title">
-      <span>화정초 마봇·텔로 QR 대기줄</span>
+      <span>BEXCO 마봇·텔로 QR 대기줄</span>
       <span id="dbBadge" class="badge warn">DB 연결 확인 중</span>
     </div>
     <div class="nav-btns">
@@ -211,7 +211,7 @@
               <div class="qr-hint">관람객 접수용</div>
             </div>
             <div class="qr-card">
-              <div class="qr-label">카카오톡 오픈채팅 QR(필참)</div>
+              <div class="qr-label">카톡 오픈채팅 QR</div>
               <img id="adminImgKakaoQr" alt="관리자 카톡 오픈채팅 QR" />
               <div class="qr-hint">open.kakao.com/o/gZ0NITYi</div>
             </div>
@@ -240,7 +240,7 @@
 
   <div id="callModal" class="alert-banner">
     <div class="alert-card">
-      <h1>지금 화정초부스로 오세요!</h1>
+      <h1>지금 부스로 오세요!</h1>
       <p id="callModalText">대기번호가 호출되었습니다.</p>
       <button type="button" class="confirm-btn" onclick="closeModal()">확인했어요</button>
     </div>
@@ -270,7 +270,7 @@
       queueRef = db.ref("mabotQueue");
     } catch (err) {
       const b = document.getElementById("dbBadge");
-      b.textContent = "서버 초기화 오류";
+      b.textContent = "DB 초기화 오류";
       b.classList.add("warn");
     }
 
@@ -316,10 +316,10 @@
       const pw = prompt("관리자 비밀번호를 입력하세요:");
       if (pw === ADMIN_PIN) {
         isAdminAuth = true;
-        sessionStorage.setItem("hwajung_admin_auth", "true");
+        sessionStorage.setItem("bexco_admin_auth", "true");
         showTab("admin");
       } else if (pw !== null) {
-        alert("어디서 접근을 시도하노 ㅉㅉ.");
+        alert("ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ(ERR404)");
       }
     }
 
@@ -380,7 +380,7 @@
       const cVal = document.getElementById("inputContact").value.trim();
 
       if (!chosenDevice) {
-        alert("마봇(로봇) 또는 텔로(드론)를 선택해 주세요.");
+        alert("마봇로봇 또는 텔로드론을 선택해 주세요.");
         return;
       }
       if (!chosenSub) {
@@ -533,13 +533,13 @@
     if (queueRef) {
       queueRef.on("value", function (snap) {
         const b = document.getElementById("dbBadge");
-        b.textContent = "서버와 통신되었습니다(성공)";
+        b.textContent = "서버 실시간 연결됨";
         b.classList.remove("warn");
         stateData = snap.val() || { lastIssued: 0, currentCalling: 0, lastBatch: 1, tickets: {} };
         renderAll();
       }, function () {
         const b = document.getElementById("dbBadge");
-        b.textContent = "서버 연결 오류(실패) (규칙 확인 필요)";
+        b.textContent = "DB 연결 오류 (규칙 확인 필요)";
         b.classList.add("warn");
       });
     }
